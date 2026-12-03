@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a12">
+  <title>FF Store — Service Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a12;
+      --panel: #11131f;
+      --panel-soft: #171a29;
+      --line: rgba(255,255,255,.09);
+      --muted: #9da2b8;
+      --text: #f4f5ff;
+      --pink: #ff4d9d;
+      --purple: #a76bff;
+      --cyan: #5cecff;
+      --green: #63e6a5;
+      --red: #ff7186;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(114,66,201,.18), transparent 34rem),
+        radial-gradient(ellipse at 95% 18%, rgba(255,77,157,.10), transparent 28rem),
+        var(--bg);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+
+    .shell {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    .topbar, .brand, .top-actions, .section-heading, .card-actions,
+    .service-top, .record-main, .record-side, .stat-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .topbar {
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .brand { gap: 12px; }
+    .brand-mark {
+      display: grid;
+      width: 44px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 14px;
+      background: linear-gradient(145deg, #ff4d9d, #8b5cff 68%, #5cecff);
+      box-shadow: 0 8px 26px rgba(167,107,255,.25), inset 0 1px rgba(255,255,255,.35);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -.8px;
+    }
+
+    .brand-name { font-weight: 850; letter-spacing: .09em; }
+    .brand-caption { color: var(--muted); font-size: 12px; }
+    .top-actions { gap: 10px; }
+
+    .pill, .button, .icon-button {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.04);
+    }
+
+    .pill {
+      padding: 8px 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid rgba(255,255,255,.11);
+      border-radius: 26px;
+      background: linear-gradient(115deg, rgba(28,24,49,.96), rgba(17,19,31,.94) 64%, rgba(27,20,43,.9));
+      box-shadow: 0 22px 65px rgba(0,0,0,.24);
+    }
+
+    .hero::after {
+      position: absolute;
+      top: -90px;
+      right: -40px;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.018), 0 0 0 75px rgba(255,255,255,.014);
+      content: "";
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 12px 0 10px;
+      font-size: clamp(32px, 6vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(90deg, var(--pink), #c07bff 60%, var(--cyan));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-copy { max-width: 550px; margin: 0; color: #b7bad0; }
+    .stat-row { flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    .stat {
+      min-width: 150px;
+      padding: 13px 16px;
+      border: 1px*
